@@ -1,69 +1,82 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="min-h-screen bg-[#FFFAF0] px-6 py-10 text-[#30352F]">
+      <section className="mx-auto grid min-h-[70vh] max-w-6xl items-center gap-12 md:grid-cols-2">
+        <div>
+          <p className="mb-4 font-bold uppercase tracking-wider text-[#407516]">
+            Bem-Vindo ao cantinho do Chico
+          </p>
+
+          <h1 className="text-5xl font-black leading-tight text-[#30352F] md:text-7xl">
+            Diário do{" "}
+            <span className="text-[#EB5D70]">Chico Bento</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+
+          <p className="mt-6 max-w-xl text-lg leading-8 text-gray-600">
+            Histórias, fotos e aventuras de um gatinho curioso, fofo e especialista em cochilos.
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link
+              href="/diario"
+              className="rounded-full bg-[#EB5D70] px-6 py-3 font-bold text-white transition hover:bg-[#407516]"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Ler o diário
+            </Link>
+
+            <Link
+              href="/sobre"
+              className="rounded-full border-2 border-[#407516] px-6 py-3 font-bold text-[#407516] transition hover:bg-[#B2E0EF]"
             >
-              Learning
-            </a>{" "}
-            center.
+              Conhecer o Chico
+            </Link>
+          </div>
+        </div>
+
+        <div className="flex min-h-[350px] rotate-2 flex-col items-center justify-center rounded-[2rem] bg-[#B2E0EF] p-8 shadow-[12px_12px_0_#B3D531]">
+          <div className="relative h-64 w-64 overflow-hidden rounded-full border-8 border-white bg-[#FE95A2]">
+            <Image
+              src="/images/chico.jpg"
+              alt="Chico Bento, o frajolinha protagonista do blog"
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
+
+          <h2 className="mt-5 text-2xl font-black text-[#407516]">
+            Chico Bento
+          </h2>
+
+          <p className="font-medium text-[#407516]">
+            Chefinho dos cochilos 🐈‍⬛
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl rounded-3xl bg-white p-8 shadow-md">
+        <p className="font-bold uppercase tracking-wider text-[#407516]">
+          Última aventura
+        </p>
+
+        <h2 className="mt-3 text-3xl font-black text-[#407516]">
+          Cavador de terras
+        </h2>
+
+        <p className="mt-4 leading-7 text-gray-600">
+          Chico um grande cavador de vasos de plantas, sujando todas as patinhas brancas de terra.
+        </p>
+
+        <Link
+          href="/diario"
+          className="mt-5 inline-block font-bold text-[#EB5D70] hover:text-[#407516]"
+        >
+          Continuar lendo →
+        </Link>
+      </section>
+    </main>
   );
 }
