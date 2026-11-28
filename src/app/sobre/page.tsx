@@ -1,4 +1,18 @@
 import Link from "next/link";
+import BoletimChico from "@/components/boletim-chico";
+import { PixelDivider, PixelBadgeRow } from "@/components/pixel-decor";
+
+const selosSobre = [
+  { src: "/stamps/sylveon.png", alt: "Sylveon" },
+  { src: "/stamps/plusmin.png", alt: "Plusle e Minun" },
+  { src: "/stamps/catcomputer.gif", alt: "Gatinho no computador" },
+  { src: "/stamps/ilovemycat.png", alt: "I love my cat" },
+];
+
+const blinkiesSobre = [
+  { src: "/blinkies/bestfriends.gif", alt: "Best friends" },
+  { src: "/blinkies/cathonor.gif", alt: "My cat is an honor student" },
+];
 
 export default function Sobre() {
   return (
@@ -54,7 +68,14 @@ export default function Sobre() {
           </div>
         </section>
 
-        <section className="mt-16">
+        {/* Divisória de sprites pixelados */}
+        <PixelDivider
+          src="/dividers/pokemon9.gif"
+          alt="Sprites pixelados caminhando"
+          pixelated
+        />
+
+        <section className="mt-8">
           <p className="font-bold uppercase tracking-wider text-[#407516]">
             Ficha do Chico
           </p>
@@ -64,7 +85,7 @@ export default function Sobre() {
           </h2>
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-3xl bg-white p-6 shadow-md">
+            <div className="rounded-3xl border-2 border-[#B2E0EF]/70 bg-white p-6 shadow-md transition hover:-translate-y-1 hover:shadow-[6px_6px_0_#B3D531]">
               <span className="text-4xl">😴</span>
 
               <h3 className="mt-4 text-xl font-black text-[#407516]">
@@ -76,7 +97,7 @@ export default function Sobre() {
               </p>
             </div>
 
-            <div className="rounded-3xl bg-white p-6 shadow-md">
+            <div className="rounded-3xl border-2 border-[#B2E0EF]/70 bg-white p-6 shadow-md transition hover:-translate-y-1 hover:shadow-[6px_6px_0_#B3D531]">
               <span className="text-4xl">🌱</span>
 
               <h3 className="mt-4 text-xl font-black text-[#407516]">
@@ -88,7 +109,7 @@ export default function Sobre() {
               </p>
             </div>
 
-            <div className="rounded-3xl bg-white p-6 shadow-md">
+            <div className="rounded-3xl border-2 border-[#B2E0EF]/70 bg-white p-6 shadow-md transition hover:-translate-y-1 hover:shadow-[6px_6px_0_#B3D531]">
               <span className="text-4xl">👀</span>
 
               <h3 className="mt-4 text-xl font-black text-[#407516]">
@@ -100,7 +121,7 @@ export default function Sobre() {
               </p>
             </div>
 
-            <div className="rounded-3xl bg-white p-6 shadow-md">
+            <div className="rounded-3xl border-2 border-[#B2E0EF]/70 bg-white p-6 shadow-md transition hover:-translate-y-1 hover:shadow-[6px_6px_0_#B3D531]">
               <span className="text-4xl">📦</span>
 
               <h3 className="mt-4 text-xl font-black text-[#407516]">
@@ -114,7 +135,29 @@ export default function Sobre() {
           </div>
         </section>
 
-        <section className="mt-16 rounded-3xl bg-[#EB5D70] p-8 text-white shadow-[8px_8px_0_#407516]">
+        {/* Ficha Técnica e Boletim Escolar do Chico */}
+        <BoletimChico />
+
+        {/* Mural de selinhos da página Sobre */}
+        <section className="my-12 rounded-3xl border-2 border-dashed border-[#EB5D70]/50 bg-white p-6 shadow-sm">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+            <div className="flex flex-col gap-3">
+              <PixelBadgeRow
+                label="Selinhos & Favoritos ✨"
+                items={selosSobre}
+              />
+              <PixelBadgeRow items={blinkiesSobre} />
+            </div>
+
+            <img
+              src="/dividers/kitten1.gif"
+              alt="Gatinho preto e branco com novelo"
+              className="h-auto w-auto shrink-0 self-start select-none md:self-center"
+            />
+          </div>
+        </section>
+
+        <section className="mt-12 rounded-3xl bg-[#EB5D70] p-8 text-white shadow-[8px_8px_0_#407516]">
           <h2 className="text-3xl font-black">
             Acompanhe as aventuras do Chico
           </h2>

@@ -39,3 +39,8 @@ a {
   background: var(--rosa-claro);
   color: white;
 }
+
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}

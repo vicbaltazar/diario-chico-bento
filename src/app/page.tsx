@@ -1,11 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
+import { PixelDivider, PixelBadgeRow } from "@/components/pixel-decor";
+
+const selosHome = [
+  { src: "/stamps/cat2.png", alt: "I love cats" },
+  { src: "/stamps/ilovemycat.png", alt: "I love my cat" },
+  { src: "/stamps/catcomputer.gif", alt: "Gatinho no computador" },
+];
+
+const blinkiesHome = [
+  { src: "/blinkies/cathonor.gif", alt: "My cat is an honor student" },
+  { src: "/blinkies/bestfriends.gif", alt: "Best friends" },
+];
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#FFFAF0] px-6 py-10 text-[#30352F]">
       <section className="mx-auto grid min-h-[70vh] max-w-6xl items-center gap-12 md:grid-cols-2">
         <div>
+          <img
+            src="/blinkies/blogsweetblog.gif"
+            alt="Blog Sweet Blog"
+            className="mb-4 h-auto w-auto select-none"
+            style={{ imageRendering: "pixelated" }}
+          />
+
           <p className="mb-4 font-bold uppercase tracking-wider text-[#407516]">
             Bem-Vindo ao cantinho do Chico
           </p>
@@ -57,6 +76,15 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Divisória com gatinho e fio coral entre a capa e a última aventura */}
+      <div className="mx-auto max-w-4xl">
+        <PixelDivider
+          src="/dividers/cat3.png"
+          alt="Gatinho brincando com fio"
+          multiply
+        />
+      </div>
+
       <section className="mx-auto max-w-3xl rounded-3xl bg-white p-8 shadow-md">
         <p className="font-bold uppercase tracking-wider text-[#407516]">
           Última aventura
@@ -77,6 +105,30 @@ export default function Home() {
           Continuar lendo →
         </Link>
       </section>
+
+      {/* Cantinho extra retrô no final da Home */}
+      <section className="mx-auto mt-12 max-w-3xl rounded-3xl border-2 border-[#B2E0EF] bg-white p-6 shadow-sm">
+        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <div className="flex flex-col gap-3">
+            <PixelBadgeRow items={selosHome} />
+            <PixelBadgeRow items={blinkiesHome} />
+          </div>
+
+          <img
+            src="/dividers/kitten1.gif"
+            alt="Gatinho preto e branco com novelo"
+            className="h-auto w-auto shrink-0 select-none"
+          />
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-4xl">
+        <PixelDivider
+          src="/dividers/iloveyou.gif"
+          alt="I love you"
+          pixelated
+        />
+      </div>
     </main>
   );
 }
